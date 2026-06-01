@@ -228,45 +228,59 @@ class HeartParticles {
     this.canvas = document.getElementById('heart-canvas');
     this.ctx = this.canvas.getContext('2d');
     this.particles = [];
-    this.animating = false;
     this.formed = false;
-    this.progress = 0; // 0 = scattered, 1 = heart formed
-    this.particleCount = 300;
+    this.progress = 0;
+    this.particleCount = window.innerWidth < 600 ? 180 : 300; // Ít hạt hơn trên mobile cho mượt
+    this.resizeTimer = null;
+
     this.resize();
     window.addEventListener('resize', () => {
-      this.resize();
-      this.generateTargets();
-      if (!this.animating) this.draw();
+      // Debounce resize cho mobile (vì thanh địa chỉ hay thụt thò)
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = setTimeout(() => {
+        this.resize();
+        this.generateTargets();
+        if (this.formed) {
+          // Update immediately to targets if already formed
+          this.particles.forEach(p => {
+            p.x = p.tx;
+            p.y = p.ty;
+          });
+        }
+      }, 100);
     });
+
     this.init();
     this.setupObserver();
   }
 
   resize() {
-    this.canvas.width = this.canvas.offsetWidth;
-    this.canvas.height = this.canvas.offsetHeight;
-    this.cx = this.canvas.width / 2;
-    this.cy = this.canvas.height / 2;
+    this.dpr = window.devicePixelRatio || 1;
+    this.canvas.width = this.canvas.offsetWidth * this.dpr;
+    this.canvas.height = this.canvas.offsetHeight * this.dpr;
+    this.ctx.scale(this.dpr, this.dpr);
+    this.cx = this.canvas.offsetWidth / 2;
+    this.cy = this.canvas.offsetHeight / 2;
   }
 
-  // Parametric heart shape: x=16sin³(t), y=-(13cos(t)-5cos(2t)-2cos(3t)-cos(4t))
   heartPoint(t, scale) {
     const x = 16 * Math.pow(Math.sin(t), 3);
     const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
     return {
       x: this.cx + x * scale,
-      y: this.cy + y * scale - 20,
+      y: this.cy + y * scale - (window.innerWidth < 480 ? 30 : 20),
     };
   }
 
   generateTargets() {
-    const scale = Math.min(this.canvas.width, this.canvas.height) / 55;
+    // Tỉ lệ scale nhỏ hơn trên điện thoại
+    const divisor = window.innerWidth < 480 ? 70 : 55;
+    const scale = Math.min(this.canvas.offsetWidth, this.canvas.offsetHeight) / divisor;
+
     this.particles.forEach((p, i) => {
-      // Distribute particles along heart curve with some randomness
       const t = (i / this.particleCount) * Math.PI * 2 + Math.random() * 0.1;
       const target = this.heartPoint(t, scale);
-      // Add small random offset for a filled look
-      const fillOffset = Math.random() * scale * 6;
+      const fillOffset = Math.random() * scale * 5;
       const fillAngle = Math.random() * Math.PI * 2;
       p.tx = target.x + Math.cos(fillAngle) * fillOffset * 0.3;
       p.ty = target.y + Math.sin(fillAngle) * fillOffset * 0.3;
@@ -282,20 +296,13 @@ class HeartParticles {
 
     for (let i = 0; i < this.particleCount; i++) {
       this.particles.push({
-        // Scattered positions (random across canvas)
-        sx: Math.random() * (this.canvas.width + 400) - 200,
-        sy: Math.random() * (this.canvas.height + 400) - 200,
-        // Target positions (heart shape) - will be set by generateTargets
-        tx: 0,
-        ty: 0,
-        // Current position
-        x: 0,
-        y: 0,
-        // Appearance
-        size: Math.random() * 3 + 1.5,
+        sx: Math.random() * (this.canvas.offsetWidth + 200) - 100,
+        sy: Math.random() * (this.canvas.offsetHeight + 200) - 100,
+        tx: 0, ty: 0,
+        x: 0, y: 0,
+        size: Math.random() * 2 + 1.2,
         color: colors[Math.floor(Math.random() * colors.length)],
         alpha: Math.random() * 0.5 + 0.5,
-        // Movement wobble
         wobbleX: Math.random() * 4 - 2,
         wobbleY: Math.random() * 4 - 2,
         wobbleSpeed: Math.random() * 0.02 + 0.01,
@@ -304,43 +311,39 @@ class HeartParticles {
     }
 
     this.generateTargets();
-
-    // Start at scattered state
-    this.particles.forEach((p) => {
-      p.x = p.sx;
-      p.y = p.sy;
-    });
-
-    // Initial draw
+    this.particles.forEach(p => { p.x = p.sx; p.y = p.sy; });
     this.draw();
-    // Start idle floating animation
     this.startIdleAnimation();
   }
 
   startIdleAnimation() {
+    if (this.idleRAF) cancelAnimationFrame(this.idleRAF);
     const animate = () => {
-      this.idleRAF = requestAnimationFrame(animate);
-      this.draw();
+      if (!this.pulseRunning) {
+        this.draw();
+        this.idleRAF = requestAnimationFrame(animate);
+      }
     };
     animate();
   }
 
   draw() {
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.clearRect(0, 0, this.canvas.offsetWidth, this.canvas.offsetHeight);
     const time = Date.now() * 0.001;
 
+    this.ctx.shadowBlur = 0;
+    this.ctx.globalAlpha = 1;
+
     this.particles.forEach((p) => {
-      // Wobble effect
       const wobX = Math.sin(time * p.wobbleSpeed * 60 + p.wobbleOffset) * p.wobbleX * (1 - this.progress * 0.7);
       const wobY = Math.cos(time * p.wobbleSpeed * 60 + p.wobbleOffset) * p.wobbleY * (1 - this.progress * 0.7);
 
       const drawX = p.x + wobX;
       const drawY = p.y + wobY;
 
-      // Glow effect when forming
       if (this.progress > 0.5) {
         const glowIntensity = (this.progress - 0.5) * 2;
-        this.ctx.shadowBlur = 8 * glowIntensity;
+        this.ctx.shadowBlur = 6 * glowIntensity;
         this.ctx.shadowColor = p.color;
       } else {
         this.ctx.shadowBlur = 0;
@@ -352,21 +355,18 @@ class HeartParticles {
       this.ctx.fillStyle = p.color;
       this.ctx.fill();
     });
-
-    this.ctx.shadowBlur = 0;
-    this.ctx.globalAlpha = 1;
   }
 
   formHeart() {
     if (this.formed) return;
     this.formed = true;
+    if (this.idleRAF) cancelAnimationFrame(this.idleRAF);
 
-    const duration = 2500; // ms
+    const duration = 2500;
     const startTime = performance.now();
 
     const animate = (currentTime) => {
       const elapsed = currentTime - startTime;
-      // Ease-out cubic
       let t = Math.min(elapsed / duration, 1);
       t = 1 - Math.pow(1 - t, 3);
       this.progress = t;
@@ -381,9 +381,7 @@ class HeartParticles {
       if (t < 1) {
         requestAnimationFrame(animate);
       } else {
-        // Show text after heart is formed
         document.querySelector('.heart-section-text').classList.add('visible');
-        // Start gentle pulsing
         this.startPulse();
       }
     };
@@ -392,16 +390,18 @@ class HeartParticles {
   }
 
   startPulse() {
+    this.pulseRunning = true;
     let pulsePhase = 0;
+
     const pulse = () => {
       pulsePhase += 0.02;
-      const scale = 1 + Math.sin(pulsePhase) * 0.03;
+      const pulseScale = 1 + Math.sin(pulsePhase) * 0.03;
 
       this.particles.forEach((p) => {
         const dx = p.tx - this.cx;
         const dy = p.ty - this.cy;
-        p.x = this.cx + dx * scale;
-        p.y = this.cy + dy * scale;
+        p.x = this.cx + dx * pulseScale;
+        p.y = this.cy + dy * pulseScale;
       });
 
       this.draw();
@@ -414,14 +414,11 @@ class HeartParticles {
     const section = document.getElementById('heart-particles');
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !this.formed) {
-            // Small delay for dramatic effect
-            setTimeout(() => this.formHeart(), 400);
-          }
-        });
+        if (entries[0].isIntersecting && !this.formed) {
+          setTimeout(() => this.formHeart(), 400);
+        }
       },
-      { threshold: 0.4 }
+      { threshold: 0.3 }
     );
     observer.observe(section);
   }
