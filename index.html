@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Children's Day 1/6 💕</title>
+  <meta name="description" content="Chúc em bé ngày 1/6 vui vẻ - Vì em mãi là cô bé đáng yêu nhất!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>💕</text></svg>" />
+</head>
+
+<body>
+  <!-- Falling petals container -->
+  <div id="petals-container"></div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🎀 1 / 6 / 2026 🎀</div>
+      <h1 class="hero-title">
+        <span class="title-line">Happy Children's Day</span>
+        <span class="title-highlight">em bé!</span>
+      </h1>
+      <p class="hero-subtitle">Vì em mãi là cô bé đáng yêu nhất 💕</p>
+      <div class="floating-hearts" id="floating-hearts"></div>
+    </div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Cuộn xuống nè</span>
+      <div class="scroll-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY SECTION ========== -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header">
+      <span class="section-emoji">📸</span>
+      <h2 class="section-title">Khoảnh Khắc Đáng Yêu</h2>
+      <p class="section-desc">Mỗi bức ảnh là một khoảnh khắc anh muốn giữ mãi...</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="polaroid reveal-item" data-caption="Xinh đẹp như công chúa 👑">
+        <div class="polaroid-inner">
+          <img src="/images/photo1.jpg" alt="Photo 1" loading="lazy" />
+          <div class="polaroid-caption">Xinh đẹp như công chúa 👑</div>
+        </div>
+      </div>
+      <div class="polaroid reveal-item" data-caption="Nụ cười tỏa nắng ☀️">
+        <div class="polaroid-inner">
+          <img src="/images/photo2.jpg" alt="Photo 2" loading="lazy" />
+          <div class="polaroid-caption">Nụ cười tỏa nắng ☀️</div>
+        </div>
+      </div>
+      <div class="polaroid reveal-item" data-caption="Dễ thương nhất quả đất 🌍">
+        <div class="polaroid-inner">
+          <img src="/images/photo3.jpg" alt="Photo 3" loading="lazy" />
+          <div class="polaroid-caption">Dễ thương nhất quả đất 🌍</div>
+        </div>
+      </div>
+      <div class="polaroid reveal-item" data-caption="Luôn xinh dù ở đâu 💖">
+        <div class="polaroid-inner">
+          <img src="/images/photo4.jpg" alt="Photo 4" loading="lazy" />
+          <div class="polaroid-caption">Luôn xinh dù ở đâu 💖</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HEART PARTICLES SECTION ========== -->
+  <section id="heart-particles" class="heart-particles-section">
+    <canvas id="heart-canvas"></canvas>
+    <div class="heart-section-text">
+      <p class="heart-text-main">Trái tim anh</p>
+      <p class="heart-text-sub">luôn hướng về em 💕</p>
+    </div>
+  </section>
+
+  <!-- ========== LOVE LETTER SECTION ========== -->
+  <section id="letter" class="letter-section">
+    <div class="letter-container reveal-item">
+      <div class="letter-envelope">
+        <div class="letter-seal">💌</div>
+      </div>
+      <div class="letter-paper">
+        <div class="letter-header">Gửi em bé yêu,</div>
+        <div class="letter-body">
+          <p>Ngày 1/6, ngày của những đứa trẻ, nhưng với anh, em mãi là cô bé đáng yêu nhất thế gian này.</p>
+          <p>Cảm ơn em vì đã xuất hiện trong cuộc đời anh, vì nụ cười ấm áp, vì những khoảnh khắc bên em luôn khiến anh
+            thấy cuộc sống thật đẹp.</p>
+          <p>Anh chúc em bé của anh luôn vui vẻ, hạnh phúc, mãi mãi trẻ trung và rạng rỡ nhé!</p>
+          <p>Hôm nay là ngày của em, hãy tận hưởng thật nhiều niềm vui nha! 🎉</p>
+        </div>
+        <div class="letter-signature">
+          <p>Yêu em nhiều,</p>
+          <p class="signature-name">Anh ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WISHES SECTION ========== -->
+  <section id="wishes" class="wishes-section">
+    <div class="wishes-content">
+      <div class="wishes-stars" id="wishes-stars"></div>
+      <div class="section-header">
+        <span class="section-emoji">✨</span>
+        <h2 class="section-title wishes-title">Lời Chúc Đặc Biệt</h2>
+      </div>
+      <div class="wishes-cards reveal-item">
+        <div class="wish-card">
+          <span class="wish-icon">🌸</span>
+          <p>Chúc em luôn xinh đẹp và tự tin</p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">😊</span>
+          <p>Chúc em luôn vui vẻ mỗi ngày</p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">💪</span>
+          <p>Chúc em luôn mạnh mẽ và kiên cường</p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">💖</span>
+          <p>Chúc em luôn được yêu thương trọn vẹn</p>
+        </div>
+      </div>
+      <button class="love-btn" id="love-btn">
+        <span class="btn-text">Gửi Yêu Thương 💝</span>
+        <span class="btn-sparkle"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>Made with ❤️ for my princess</p>
+    <p class="footer-date">1/6/2026</p>
+  </footer>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
