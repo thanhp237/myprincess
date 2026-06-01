@@ -268,10 +268,9 @@ class HeartParticles {
     const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
     return {
       x: this.cx + x * scale,
-      y: this.cy + y * scale - (window.innerWidth < 480 ? 30 : 20),
+      y: this.cy + y * scale // <-- Đã xóa đoạn - (window.innerWidth < 480 ? 30 : 20)
     };
   }
-
   generateTargets() {
     // Tỉ lệ scale nhỏ hơn trên điện thoại
     const divisor = window.innerWidth < 480 ? 70 : 55;

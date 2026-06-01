@@ -534,7 +534,7 @@ body {
   top: 50%;
   left: 50%;
   /* Kết hợp offset-y vào tính toán transform ban đầu */
-  transform: translate(-50%, calc(-50% + var(--heart-offset-y) + 20px));
+  transform: translate(-50%, -50%) translateY(20px);
   text-align: center;
   z-index: 2;
   opacity: 0;
@@ -545,8 +545,7 @@ body {
 
 .heart-section-text.visible {
   opacity: 1;
-  /* Trạng thái hiển thị: Khớp hoàn toàn với tâm hệ thống hạt */
-  transform: translate(-50%, calc(-50% + var(--heart-offset-y)));
+  transform: translate(-50%, -50%);
 }
 
 
@@ -917,10 +916,6 @@ body {
    RESPONSIVE
    ============================================ */
 @media (max-width: 768px) {
-  :root {
-    --heart-offset-y: -30px;
-    /* Đồng bộ trực tiếp với offset của JS trên Mobile */
-  }
 
   .gallery-grid {
     grid-template-columns: 1fr;
